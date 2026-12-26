@@ -14,7 +14,6 @@ The fixes:
 - **linux-user/loongarch64:** the sigreturn CFI takes the CFA from `$tp`, not `$sp`, and the return address from
   column 64 (`fcc0`), not 72, so unwinding out of a signal handler faults, then aborts
   ([#4743](https://gitlab.com/qemu-project/qemu/-/work_items/4743)).
-- **linux-user:** `getsockopt()` of `SO_RCVTIMEO`/`SO_SNDTIMEO` returns length 0 and no value.
 
 Workflows:
 
