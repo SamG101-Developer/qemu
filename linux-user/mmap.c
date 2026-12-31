@@ -1211,6 +1211,18 @@ abi_long target_mremap(abi_ulong old_addr, abi_ulong old_size,
 
     mmap_lock();
 
+    /*
+     * With reserved_va, an unmapped guest page is mapped on the host, so the
+     * host would not report it.  A misaligned address is left to the host,
+     * which fails it with EINVAL.
+     */
+    if (!(old_addr & ~TARGET_PAGE_MASK) &&
+        !page_check_range(old_addr, old_size, PAGE_VALID)) {
+        mmap_unlock();
+        errno = EFAULT;
+        return -1;
+    }
+
     if (flags & MREMAP_FIXED) {
         host_addr = mremap(g2h_untagged(old_addr), old_size, new_size,
                            flags, g2h_untagged(new_addr));

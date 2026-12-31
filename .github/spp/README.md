@@ -14,6 +14,8 @@ The fixes:
 - **linux-user/loongarch64:** the sigreturn CFI takes the CFA from `$tp`, not `$sp`, and the return address from
   column 64 (`fcc0`), not 72, so unwinding out of a signal handler faults, then aborts
   ([#4743](https://gitlab.com/qemu-project/qemu/-/work_items/4743)).
+- **linux-user:** `mremap` of an unmapped page gives a 32-bit guest ENOMEM, not EFAULT, so musl reads the main thread's
+  stack as reaching the lowest guest address, and takes seconds to do it.
 
 Workflows:
 
