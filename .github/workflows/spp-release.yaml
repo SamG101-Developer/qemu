@@ -22,10 +22,11 @@ permissions: { }
 
 env:
   TARGETS: >-
-    aarch64-linux-user aarch64_be-linux-user arm-linux-user i386-linux-user
-    loongarch64-linux-user m68k-linux-user mips-linux-user mipsel-linux-user
-    mips64el-linux-user ppc-linux-user ppc64-linux-user ppc64le-linux-user
-    riscv64-linux-user s390x-linux-user sparc64-linux-user x86_64-linux-user
+    aarch64-linux-user aarch64_be-linux-user arm-linux-user hexagon-linux-user
+    i386-linux-user loongarch64-linux-user m68k-linux-user mips-linux-user
+    mipsel-linux-user mips64el-linux-user ppc-linux-user ppc64-linux-user
+    ppc64le-linux-user riscv64-linux-user s390x-linux-user sparc64-linux-user
+    x86_64-linux-user
 
 jobs:
   build:
